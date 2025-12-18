@@ -19,4 +19,42 @@ function welcomeMessage() {
 }
 
 /// Placeholder for form validation function
-function validateForm() {}
+const form = document.getElementById('messageForm');
+const currentTime = document.getElementById('currentTime');
+const outNama = document.getElementById('outNama');
+const outEmail = document.getElementById('outEmail');
+const outMessage = document.getElementById('outMessage');
+
+function updateTime() {
+    const now = new Date();
+    currentTime.textContent = now.toString();
+}
+updateTime();
+setInterval(updateTime, 1000);
+
+form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value.trim();
+
+    // Validasi
+    if (!name) {
+        alert('Nama harus diisi');
+        return;
+    }
+    if (!email) {
+        alert('Email harus diisi');
+        return;
+    }
+    if (!message) {
+        alert('Message harus dipilih');
+        return;
+    }
+
+    // Tampilkan di sisi kanan
+    outNama.textContent = name;
+    outEmail.textContent = email;
+    outMessage.textContent = message;
+});
